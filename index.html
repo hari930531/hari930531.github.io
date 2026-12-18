@@ -1,134 +1,548 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hari M | Cloud & DevOps Engineer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306131f'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%232dd4bf' font-family='monospace' font-weight='700' font-size='22'%3EHM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #06131f;
-      color: #e2e8f0;
-      background-image: 
-        linear-gradient(to right, rgba(20, 184, 166, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(20, 184, 166, 0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
+    :root {
+      --bg-main: #06131f;
+      --bg-card: rgba(11, 29, 46, 0.82);
+      --border-soft: rgba(45, 212, 191, 0.18);
+      --border-hover: rgba(45, 212, 191, 0.55);
+      --teal: #2dd4bf;
+      --teal-400: #2dd4bf;
+      --teal-300: #5eead4;
+      --teal-200: #99f6e4;
+      --slate-950: #020617;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --white: #ffffff;
+      --emerald: #34d399;
     }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: #e2e8f0;
+      background-image:
+        linear-gradient(to right, rgba(20, 184, 166, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 184, 166, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    ::selection {
+      background: #14b8a6;
+      color: var(--slate-950);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { margin: 0; padding: 0; }
+
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .container {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .container-narrow {
+      max-width: 896px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      background: rgba(6, 19, 31, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(20, 184, 166, 0.16);
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--teal-400);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate-300);
+    }
+
+    .nav-links a:hover { color: var(--teal-400); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--teal-300);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 24px 18px;
+      border-top: 1px solid rgba(20, 184, 166, 0.14);
+      background: rgba(6, 19, 31, 0.98);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { color: var(--slate-300); padding: 4px 0; }
+    .mobile-nav a:hover { color: var(--teal-400); }
+
+    /* Cards & Buttons */
     .card-glass {
-      background: rgba(11, 29, 46, 0.78);
-      border: 1px solid rgba(45, 212, 191, 0.18);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
       backdrop-filter: blur(10px);
+      border-radius: 12px;
       transition: all 0.25s ease;
     }
+
     .card-glass:hover {
-      border-color: rgba(45, 212, 191, 0.55);
+      border-color: var(--border-hover);
       box-shadow: 0 0 24px rgba(20, 184, 166, 0.14);
       transform: translateY(-2px);
     }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--teal-400);
+      color: var(--slate-950);
+      font-weight: 600;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover { background: var(--teal-300); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(20, 184, 166, 0.4);
+      color: var(--teal-300);
+      border-radius: 6px;
+      transition: background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover { background: var(--slate-800); }
+
+    /* Sections */
+    .section-block {
+      padding: 88px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      padding-top: 96px;
+      padding-bottom: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--teal-400);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin: 0;
+    }
+
+    .section-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--white);
+      margin: 6px 0 0;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--slate-400);
+      margin: 8px auto 0;
+      max-width: 560px;
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+    .ops-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+
+    /* Hero details */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.1);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      color: var(--teal-300);
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--teal-400);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    h1 {
+      margin: 18px 0 0;
+      font-size: 42px;
+      line-height: 1.08;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-role {
+      margin: 14px 0 0;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--teal-200);
+    }
+
+    .hero-bio {
+      margin: 14px 0 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--slate-300);
+      max-width: 580px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .dots { display: flex; align-items: center; gap: 6px; }
+    .dot-r { width: 10px; height: 10px; border-radius: 999px; background: #f43f5e; }
+    .dot-y { width: 10px; height: 10px; border-radius: 999px; background: #fbbf24; }
+    .dot-g { width: 10px; height: 10px; border-radius: 999px; background: #34d399; }
+
+    .avatar-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.2);
+      border: 2px solid var(--teal-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--teal-300);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .mini-box {
+      background: rgba(6, 19, 31, 0.85);
+      border: 1px solid rgba(20, 184, 166, 0.16);
+      border-radius: 8px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--slate-800);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 92%;
+      background: var(--teal-400);
+    }
+
+    .metric-card { padding: 20px; text-align: center; }
+    .metric-val { font-size: 28px; font-weight: 800; color: var(--teal-400); }
+    .metric-lbl { font-size: 12px; color: var(--slate-400); margin-top: 4px; }
+
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .flow-node {
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      color: var(--teal-300);
+    }
+
+    .flow-node.done {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--slate-900);
+      border: 1px solid rgba(20, 184, 166, 0.2);
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #e2e8f0;
+    }
+
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(51, 65, 85, 0.65);
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--teal-300);
+    }
+
+    .proj-tags span { background: var(--slate-900); padding: 2px 8px; border-radius: 4px; }
+
+    .badge-ok {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .exp-list {
+      margin-top: 16px;
+      padding-left: 20px;
+      list-style: disc;
+      color: var(--slate-300);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .exp-list li + li { margin-top: 8px; }
+
+    .footer {
+      border-top: 1px solid var(--slate-800);
+      padding: 24px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .menu-btn, .mobile-nav { display: none !important; }
+      h1 { font-size: 58px; }
+      .hero-grid { grid-template-columns: 7fr 5fr; }
+      .ops-grid { grid-template-columns: 7fr 5fr; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-6 { grid-template-columns: repeat(6, 1fr); }
+      .span-2 { grid-column: span 2; }
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-teal-500 selection:text-slate-950">
+<body>
 
   <!-- Top Navigation -->
-  <header class="fixed top-0 w-full z-50 bg-[#06131f]/90 backdrop-blur-md border-b border-teal-500/15">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#home" class="font-mono text-teal-400 font-bold text-lg tracking-wider">&lt;HM/&gt;</a>
-      <nav class="hidden md:flex space-x-6 text-xs font-medium tracking-wider uppercase text-slate-300">
-        <a href="#home" class="hover:text-teal-400 transition">Home</a>
-        <a href="#live-ops" class="hover:text-teal-400 transition">Daily Ops</a>
-        <a href="#pipeline" class="hover:text-teal-400 transition">CI/CD</a>
-        <a href="#skills" class="hover:text-teal-400 transition">Skills</a>
-        <a href="#experience" class="hover:text-teal-400 transition">Experience</a>
-        <a href="#projects" class="hover:text-teal-400 transition">Projects</a>
-        <a href="#education" class="hover:text-teal-400 transition">Education</a>
-        <a href="#contact" class="hover:text-teal-400 transition">Contact</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand">&lt;HM/&gt;</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#live-ops">Daily Ops</a>
+        <a href="#pipeline">CI/CD</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <a href="Hari_M_Resume.pdf" target="_blank" class="bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-xs px-4 py-2 rounded transition">
-        ↓ Resume
-      </a>
+      <div class="header-actions">
+        <a href="Hari_M_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:12px;padding:8px 14px;">
+          ↓ Resume
+        </a>
+        <button type="button" id="menuToggle" class="menu-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
     </div>
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="#home">Home</a>
+      <a href="#live-ops">Daily Ops</a>
+      <a href="#pipeline">CI/CD</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <!-- Hero Section -->
-  <section id="home" class="min-h-screen flex flex-col justify-center pt-24 pb-16 px-6 max-w-6xl mx-auto">
-    <div class="grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-mono">
-          <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-          Open to Cloud & DevOps Engineer Opportunities
+  <section id="home" class="hero-section container">
+    <div class="hero-grid">
+      <div>
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          Open to Cloud &amp; DevOps Engineer Opportunities
         </div>
-        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
-          Hi, I'm <br><span class="text-teal-400">Hari M</span>
-        </h1>
-        <p class="text-lg md:text-xl font-medium text-teal-200/90">
-          Cloud & DevOps Engineer <span class="text-teal-400">@Versuche Technologies</span>
+        <h1>Hi, I'm <br><span style="color:var(--teal-400);">Hari M</span></h1>
+        <p class="hero-role">
+          Cloud &amp; DevOps Engineer <span style="color:var(--teal-400);">@Versuche Technologies</span>
         </p>
-        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-xl">
-          Cloud & DevOps Engineer with hands-on experience in managing AWS cloud infrastructure (EC2, VPC, RDS, IAM, S3), automating deployments with CI/CD pipelines, and provisioning resources using Terraform and Ansible. Skilled in Docker, Kubernetes deployments, and AWS monitoring with CloudWatch, CloudTrail, and SNS.
+        <p class="hero-bio">
+          Cloud &amp; DevOps Engineer with hands-on experience in managing AWS cloud infrastructure (EC2, VPC, RDS, IAM, S3), automating deployments with CI/CD pipelines, and provisioning resources using Terraform and Ansible. Skilled in Docker, Kubernetes deployments, and AWS monitoring with CloudWatch, CloudTrail, and SNS.
         </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <!-- PASTE YOUR LINKEDIN PROFILE URL IN HREF BELOW -->
-          <a href="https://www.linkedin.com/in/harim-cloud/" target="_blank" class="bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-sm px-5 py-2.5 rounded-md transition">
+        <div class="btn-row">
+          <a href="https://www.linkedin.com/in/harim-cloud/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:14px;padding:10px 20px;">
             in LinkedIn
           </a>
-          <a href="https://github.com/hari930531" target="_blank" class="card-glass text-white font-medium text-sm px-5 py-2.5 rounded-md">
+          <a href="https://github.com/hari930531" target="_blank" rel="noopener noreferrer" class="card-glass" style="color:#fff;font-weight:500;font-size:14px;padding:10px 20px;">
             GitHub
           </a>
-          <a href="Hari_M_Resume.pdf" target="_blank" class="card-glass text-teal-300 font-medium text-sm px-5 py-2.5 rounded-md">
+          <a href="Hari_M_Resume.pdf" target="_blank" rel="noopener noreferrer" class="card-glass" style="color:var(--teal-300);font-weight:500;font-size:14px;padding:10px 20px;">
             View Resume PDF
           </a>
         </div>
       </div>
 
       <!-- Right Profile Card -->
-      <div class="md:col-span-5">
-        <div class="card-glass rounded-xl p-6 space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-700/60 pb-3">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              <span class="font-mono text-xs text-slate-400 ml-2">aws-cloud-env</span>
-            </div>
-            <span class="text-xs font-mono text-emerald-400">● active</span>
+      <div class="card-glass" style="padding:24px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(51,65,85,0.65);padding-bottom:12px;">
+          <div class="dots">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+            <span class="font-mono" style="font-size:12px;color:var(--slate-400);margin-left:8px;">aws-cloud-env</span>
           </div>
+          <span class="font-mono" style="font-size:12px;color:var(--emerald);">● active</span>
+        </div>
 
-          <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-full bg-teal-500/20 border-2 border-teal-400 flex items-center justify-center font-extrabold text-teal-300 text-xl">
-              HM
-            </div>
-            <div>
-              <h3 class="font-bold text-white text-base">Hari M</h3>
-              <p class="text-xs text-teal-400 font-medium">Cloud & DevOps Engineer</p>
-              <p class="text-xs text-slate-400 mt-0.5">Chennai / Tamil Nadu, India</p>
-            </div>
+        <div style="display:flex;align-items:center;gap:16px;margin-top:18px;">
+          <div class="avatar-circle">HM</div>
+          <div>
+            <h3 style="margin:0;font-size:16px;font-weight:700;color:#fff;">Hari M</h3>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--teal-400);font-weight:500;">Cloud &amp; DevOps Engineer</p>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--slate-400);">Chennai / Tamil Nadu, India</p>
           </div>
+        </div>
 
-          <div class="grid grid-cols-3 gap-3 items-center bg-[#06131f]/80 p-3.5 rounded-lg border border-teal-500/15">
-            <div class="text-center border-r border-slate-700/60 pr-2">
-              <div class="text-lg font-extrabold text-teal-400">AWS</div>
-              <div class="text-[10px] text-slate-400 uppercase tracking-wider">Cloud Ops</div>
+        <div class="mini-box" style="margin-top:18px;">
+          <div style="text-align:center;border-right:1px solid rgba(51,65,85,0.65);padding-right:8px;">
+            <div style="font-size:18px;font-weight:800;color:var(--teal-400);">AWS</div>
+            <div style="font-size:10px;color:var(--slate-400);text-transform:uppercase;letter-spacing:0.06em;">Cloud Ops</div>
+          </div>
+          <div>
+            <div class="font-mono" style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <span style="color:var(--slate-400);">AWS &amp; CI/CD</span>
+              <span style="color:var(--teal-400);">Automated</span>
             </div>
-            <div class="col-span-2 space-y-2 pl-1">
-              <div class="flex justify-between text-xs font-mono">
-                <span class="text-slate-400">AWS & CI/CD</span>
-                <span class="text-teal-400">Automated</span>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+              <div style="background:rgba(15,23,42,0.9);padding:6px;border-radius:6px;text-align:center;border:1px solid var(--slate-800);">
+                <div style="font-size:12px;font-weight:700;color:var(--teal-300);">EC2 / RDS</div>
+                <div style="font-size:10px;color:var(--slate-400);">VPC Infra</div>
               </div>
-              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                <div class="bg-teal-400 h-full w-[92%]"></div>
-              </div>
-              <div class="grid grid-cols-2 gap-2 pt-1">
-                <div class="bg-slate-900/90 p-1.5 rounded text-center border border-slate-800">
-                  <div class="text-xs font-bold text-teal-300">EC2 / RDS</div>
-                  <div class="text-[10px] text-slate-400">VPC Infra</div>
-                </div>
-                <div class="bg-slate-900/90 p-1.5 rounded text-center border border-slate-800">
-                  <div class="text-xs font-bold text-teal-300">CloudWatch</div>
-                  <div class="text-[10px] text-slate-400">SNS Alerts</div>
-                </div>
+              <div style="background:rgba(15,23,42,0.9);padding:6px;border-radius:6px;text-align:center;border:1px solid var(--slate-800);">
+                <div style="font-size:12px;font-weight:700;color:var(--teal-300);">CloudWatch</div>
+                <div style="font-size:10px;color:var(--slate-400);">SNS Alerts</div>
               </div>
             </div>
           </div>
@@ -136,87 +550,68 @@
       </div>
     </div>
 
-    <!-- Summary Highlight Metrics -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-14">
-      <div class="card-glass rounded-lg p-5 text-center">
-        <div class="text-2xl md:text-3xl font-extrabold text-teal-400">AWS</div>
-        <div class="text-xs text-slate-400 mt-1">EC2 • VPC • RDS • IAM</div>
-      </div>
-      <div class="card-glass rounded-lg p-5 text-center">
-        <div class="text-2xl md:text-3xl font-extrabold text-teal-400">Alerts</div>
-        <div class="text-xs text-slate-400 mt-1">CloudWatch • CloudTrail • SNS</div>
-      </div>
-      <div class="card-glass rounded-lg p-5 text-center">
-        <div class="text-2xl md:text-3xl font-extrabold text-teal-400">CI/CD</div>
-        <div class="text-xs text-slate-400 mt-1">Terraform • Jenkins • GitHub</div>
-      </div>
-      <div class="card-glass rounded-lg p-5 text-center">
-        <div class="text-2xl md:text-3xl font-extrabold text-teal-400">K8s</div>
-        <div class="text-xs text-slate-400 mt-1">Docker • Helm • ArgoCD</div>
-      </div>
+    <div class="grid-4" style="margin-top:52px;">
+      <div class="card-glass metric-card"><div class="metric-val">AWS</div><div class="metric-lbl">EC2 • VPC • RDS • IAM</div></div>
+      <div class="card-glass metric-card"><div class="metric-val">Alerts</div><div class="metric-lbl">CloudWatch • CloudTrail • SNS</div></div>
+      <div class="card-glass metric-card"><div class="metric-val">CI/CD</div><div class="metric-lbl">Terraform • Jenkins • GitHub</div></div>
+      <div class="card-glass metric-card"><div class="metric-val">K8s</div><div class="metric-lbl">Docker • Helm • ArgoCD</div></div>
     </div>
   </section>
 
   <!-- Daily Operations Terminal Section -->
-  <section id="live-ops" class="min-h-screen flex flex-col justify-center py-24 px-6 max-w-6xl mx-auto">
-    <div class="text-center mb-10">
-      <p class="text-xs font-mono text-teal-400 uppercase tracking-widest">Daily Operations</p>
-      <h2 class="text-3xl font-bold text-white mt-1">What I Work With</h2>
-      <p class="text-sm text-slate-400 mt-2">Core AWS cloud services, automation tools, and monitoring setups I manage regularly.</p>
+  <section id="live-ops" class="section-block container">
+    <div class="section-head">
+      <p class="section-kicker">Daily Operations</p>
+      <h2 class="section-title">What I Work With</h2>
+      <p class="section-sub">Core AWS cloud services, automation tools, and monitoring setups I manage regularly.</p>
     </div>
 
-    <div class="grid md:grid-cols-12 gap-6">
-      <div class="md:col-span-7 card-glass rounded-xl p-5 font-mono text-xs space-y-2.5">
-        <div class="flex items-center gap-1.5 border-b border-slate-700/60 pb-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          <span class="text-slate-400 ml-2">ec2-user@hari-cloud-ops:~</span>
+    <div class="ops-grid">
+      <div class="card-glass font-mono" style="padding:20px;font-size:12px;">
+        <div class="dots" style="border-bottom:1px solid rgba(51,65,85,0.65);padding-bottom:10px;margin-bottom:14px;">
+          <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          <span style="color:var(--slate-400);margin-left:8px;">ec2-user@hari-cloud-ops:~</span>
         </div>
-        <div class="space-y-2 leading-relaxed">
-          <p><span class="text-teal-400">hari@cloud:~$</span> whoami</p>
-          <p class="text-slate-300">Hari M — Cloud Engineer @ Versuche Technologies Pvt Ltd</p>
-          <p><span class="text-teal-400">hari@cloud:~$</span> cat tech-stack.yaml</p>
-          <p class="text-slate-300">aws_infra: [EC2, VPC, VPC Peering, RDS, IAM, S3]</p>
-          <p class="text-slate-300">monitoring: [CloudWatch, CloudTrail, Amazon SNS]</p>
-          <p class="text-slate-300">iac_cicd: [Terraform, Ansible, Jenkins, GitHub Actions, Maven]</p>
-          <p class="text-slate-300">containers: [Docker, Kubernetes (Minikube), Helm, ArgoCD, HPA]</p>
-          <p><span class="text-teal-400">hari@cloud:~$</span> ./check-status.sh</p>
-          <p class="text-emerald-400">✓ Ready for Cloud Engineer / DevOps Engineer roles</p>
+        <div style="line-height:1.8;">
+          <p style="margin:0;"><span style="color:var(--teal-400);">hari@cloud:~$</span> whoami</p>
+          <p style="margin:0;color:var(--slate-300);">Hari M — Cloud Engineer @ Versuche Technologies Pvt Ltd</p>
+          <p style="margin:8px 0 0;"><span style="color:var(--teal-400);">hari@cloud:~$</span> cat tech-stack.yaml</p>
+          <p style="margin:0;color:var(--slate-300);">aws_infra: [EC2, VPC, VPC Peering, RDS, IAM, S3]</p>
+          <p style="margin:0;color:var(--slate-300);">monitoring: [CloudWatch, CloudTrail, Amazon SNS]</p>
+          <p style="margin:0;color:var(--slate-300);">iac_cicd: [Terraform, Ansible, Jenkins, GitHub Actions, Maven]</p>
+          <p style="margin:0;color:var(--slate-300);">containers: [Docker, Kubernetes (Minikube), Helm, ArgoCD, HPA]</p>
+          <p style="margin:8px 0 0;"><span style="color:var(--teal-400);">hari@cloud:~$</span> ./check-status.sh</p>
+          <p style="margin:0;color:var(--emerald);">✓ Ready for Cloud Engineer / DevOps Engineer roles</p>
         </div>
       </div>
 
-      <div class="md:col-span-5 space-y-4">
-        <div class="card-glass rounded-xl p-5">
-          <div class="flex justify-between items-center mb-4">
-            <span class="text-xs font-semibold text-white">Application Deployment Flow</span>
-            <span class="text-[11px] font-mono text-teal-400">automated</span>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card-glass" style="padding:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <span style="font-size:12px;font-weight:600;color:#fff;">Application Deployment Flow</span>
+            <span class="font-mono" style="font-size:11px;color:var(--teal-400);">automated</span>
           </div>
-          <div class="flex justify-between items-center text-center text-[11px] font-mono">
-            <div class="p-2 rounded bg-teal-500/10 border border-teal-500/30 text-teal-300">Git</div>
-            <span class="text-teal-500">→</span>
-            <div class="p-2 rounded bg-teal-500/10 border border-teal-500/30 text-teal-300">Build</div>
-            <span class="text-teal-500">→</span>
-            <div class="p-2 rounded bg-teal-500/10 border border-teal-500/30 text-teal-300">Docker</div>
-            <span class="text-teal-500">→</span>
-            <div class="p-2 rounded bg-teal-500/10 border border-teal-500/30 text-teal-300">AWS</div>
-            <span class="text-teal-500">→</span>
-            <div class="p-2 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">SNS Alert</div>
+          <div class="flow-row">
+            <div class="flow-node">Git</div><span style="color:#14b8a6;">→</span>
+            <div class="flow-node">Build</div><span style="color:#14b8a6;">→</span>
+            <div class="flow-node">Docker</div><span style="color:#14b8a6;">→</span>
+            <div class="flow-node">AWS</div><span style="color:#14b8a6;">→</span>
+            <div class="flow-node done">SNS Alert</div>
           </div>
         </div>
 
-        <div class="card-glass rounded-xl p-5">
-          <div class="flex justify-between items-center mb-3">
-            <span class="text-xs font-semibold text-white">AWS Infrastructure & Governance</span>
-            <span class="text-[11px] font-mono text-emerald-400">● Active</span>
+        <div class="card-glass" style="padding:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span style="font-size:12px;font-weight:600;color:#fff;">AWS Infrastructure &amp; Governance</span>
+            <span class="font-mono" style="font-size:11px;color:var(--emerald);">● Active</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 text-center font-mono text-xs">
-            <div class="p-2.5 rounded bg-slate-900/80 border border-teal-500/20 text-teal-300">VPC Setup</div>
-            <div class="p-2.5 rounded bg-slate-900/80 border border-teal-500/20 text-teal-300">AWS RDS</div>
-            <div class="p-2.5 rounded bg-slate-900/80 border border-teal-500/20 text-teal-300">IAM Roles</div>
-            <div class="p-2.5 rounded bg-slate-900/80 border border-teal-500/20 text-slate-300">CloudWatch</div>
-            <div class="p-2.5 rounded bg-slate-900/80 border border-teal-500/20 text-slate-300">CloudTrail</div>
-            <div class="p-2.5 rounded bg-slate-900/80 border border-teal-500/20 text-slate-300">Amazon SNS</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;">
+            <div class="tag">VPC Setup</div>
+            <div class="tag">AWS RDS</div>
+            <div class="tag">IAM Roles</div>
+            <div class="tag" style="color:var(--slate-300);">CloudWatch</div>
+            <div class="tag" style="color:var(--slate-300);">CloudTrail</div>
+            <div class="tag" style="color:var(--slate-300);">Amazon SNS</div>
           </div>
         </div>
       </div>
@@ -224,133 +619,111 @@
   </section>
 
   <!-- CI/CD Pipeline Section -->
-  <section id="pipeline" class="min-h-screen flex flex-col justify-center py-24 px-6 max-w-6xl mx-auto">
-    <div class="text-center mb-10">
-      <p class="text-xs font-mono text-teal-400 uppercase tracking-widest">Automation</p>
-      <h2 class="text-3xl font-bold text-white mt-1">CI/CD & Infrastructure Workflow</h2>
-      <p class="text-sm text-slate-400 mt-2">How I build, provision, deploy, and monitor applications reliably.</p>
+  <section id="pipeline" class="section-block container">
+    <div class="section-head">
+      <p class="section-kicker">Automation</p>
+      <h2 class="section-title">CI/CD &amp; Infrastructure Workflow</h2>
+      <p class="section-sub">How I build, provision, deploy, and monitor applications reliably.</p>
     </div>
 
-    <div class="card-glass rounded-xl p-6">
-      <div class="grid grid-cols-2 md:grid-cols-6 gap-4 text-center">
-        <div class="p-4 rounded-lg bg-[#06131f]/80 border border-teal-500/25">
-          <div class="text-teal-400 font-bold text-sm">1. Code</div>
-          <div class="text-xs text-slate-400 font-mono mt-1">Git / GitHub</div>
+    <div class="card-glass" style="padding:24px;">
+      <div class="grid-6" style="text-align:center;">
+        <div style="padding:16px;border-radius:8px;background:rgba(6,19,31,0.85);border:1px solid rgba(20,184,166,0.25);">
+          <div style="color:var(--teal-400);font-weight:700;font-size:14px;">1. Code</div>
+          <div class="font-mono" style="font-size:12px;color:var(--slate-400);margin-top:4px;">Git / GitHub</div>
         </div>
-        <div class="p-4 rounded-lg bg-[#06131f]/80 border border-teal-500/25">
-          <div class="text-teal-400 font-bold text-sm">2. Build</div>
-          <div class="text-xs text-slate-400 font-mono mt-1">Jenkins / Maven</div>
+        <div style="padding:16px;border-radius:8px;background:rgba(6,19,31,0.85);border:1px solid rgba(20,184,166,0.25);">
+          <div style="color:var(--teal-400);font-weight:700;font-size:14px;">2. Build</div>
+          <div class="font-mono" style="font-size:12px;color:var(--slate-400);margin-top:4px;">Jenkins / Maven</div>
         </div>
-        <div class="p-4 rounded-lg bg-[#06131f]/80 border border-teal-500/25">
-          <div class="text-teal-400 font-bold text-sm">3. Package</div>
-          <div class="text-xs text-slate-400 font-mono mt-1">Docker Image</div>
+        <div style="padding:16px;border-radius:8px;background:rgba(6,19,31,0.85);border:1px solid rgba(20,184,166,0.25);">
+          <div style="color:var(--teal-400);font-weight:700;font-size:14px;">3. Package</div>
+          <div class="font-mono" style="font-size:12px;color:var(--slate-400);margin-top:4px;">Docker Image</div>
         </div>
-        <div class="p-4 rounded-lg bg-[#06131f]/80 border border-teal-500/25">
-          <div class="text-teal-400 font-bold text-sm">4. Provision</div>
-          <div class="text-xs text-slate-400 font-mono mt-1">Terraform / Ansible</div>
+        <div style="padding:16px;border-radius:8px;background:rgba(6,19,31,0.85);border:1px solid rgba(20,184,166,0.25);">
+          <div style="color:var(--teal-400);font-weight:700;font-size:14px;">4. Provision</div>
+          <div class="font-mono" style="font-size:12px;color:var(--slate-400);margin-top:4px;">Terraform / Ansible</div>
         </div>
-        <div class="p-4 rounded-lg bg-[#06131f]/80 border border-teal-500/25">
-          <div class="text-teal-400 font-bold text-sm">5. Deploy</div>
-          <div class="text-xs text-slate-400 font-mono mt-1">EC2 / ArgoCD</div>
+        <div style="padding:16px;border-radius:8px;background:rgba(6,19,31,0.85);border:1px solid rgba(20,184,166,0.25);">
+          <div style="color:var(--teal-400);font-weight:700;font-size:14px;">5. Deploy</div>
+          <div class="font-mono" style="font-size:12px;color:var(--slate-400);margin-top:4px;">EC2 / ArgoCD</div>
         </div>
-        <div class="p-4 rounded-lg bg-[#06131f]/80 border border-emerald-500/30">
-          <div class="text-emerald-400 font-bold text-sm">6. Monitor</div>
-          <div class="text-xs text-slate-400 font-mono mt-1">CloudWatch & SNS</div>
+        <div style="padding:16px;border-radius:8px;background:rgba(6,19,31,0.85);border:1px solid rgba(16,185,129,0.35);">
+          <div style="color:var(--emerald);font-weight:700;font-size:14px;">6. Monitor</div>
+          <div class="font-mono" style="font-size:12px;color:var(--slate-400);margin-top:4px;">CloudWatch &amp; SNS</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Technical Skills / Toolchain -->
-  <section id="skills" class="min-h-screen flex flex-col justify-center py-24 px-6 max-w-6xl mx-auto">
-    <div class="text-center mb-10">
-      <p class="text-xs font-mono text-teal-400 uppercase tracking-widest">Technical Skills</p>
-      <h2 class="text-3xl font-bold text-white mt-1">Tools & Technologies</h2>
+  <!-- Technical Skills -->
+  <section id="skills" class="section-block container">
+    <div class="section-head">
+      <p class="section-kicker">Technical Skills</p>
+      <h2 class="section-title">Tools &amp; Technologies</h2>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="card-glass rounded-xl p-5">
-        <h3 class="font-bold text-sm mb-3 text-teal-300">☁️ AWS Cloud Infrastructure</h3>
-        <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">EC2</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">VPC & Subnets</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">VPC Peering</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">RDS (MySQL)</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">IAM</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">S3</span>
+    <div class="grid-3">
+      <div class="card-glass" style="padding:20px;">
+        <h3 style="margin:0 0 12px;font-size:14px;font-weight:700;color:var(--teal-300);">☁️ AWS Cloud Infrastructure</h3>
+        <div class="tags">
+          <span class="tag">EC2</span><span class="tag">VPC &amp; Subnets</span><span class="tag">VPC Peering</span>
+          <span class="tag">RDS (MySQL)</span><span class="tag">IAM</span><span class="tag">S3</span>
         </div>
       </div>
-
-      <div class="card-glass rounded-xl p-5">
-        <h3 class="font-bold text-sm mb-3 text-teal-300">📊 Monitoring, Auditing & Alerts</h3>
-        <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">CloudWatch Metrics</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">CloudWatch Alarms</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">CloudTrail</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Amazon SNS</span>
+      <div class="card-glass" style="padding:20px;">
+        <h3 style="margin:0 0 12px;font-size:14px;font-weight:700;color:var(--teal-300);">📊 Monitoring, Auditing &amp; Alerts</h3>
+        <div class="tags">
+          <span class="tag">CloudWatch Metrics</span><span class="tag">CloudWatch Alarms</span>
+          <span class="tag">CloudTrail</span><span class="tag">Amazon SNS</span>
         </div>
       </div>
-
-      <div class="card-glass rounded-xl p-5">
-        <h3 class="font-bold text-sm mb-3 text-teal-300">⚙️ CI/CD & Infrastructure as Code</h3>
-        <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Terraform</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Ansible</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Jenkins</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">GitHub Actions</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Maven</span>
+      <div class="card-glass" style="padding:20px;">
+        <h3 style="margin:0 0 12px;font-size:14px;font-weight:700;color:var(--teal-300);">⚙️ CI/CD &amp; Infrastructure as Code</h3>
+        <div class="tags">
+          <span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">Jenkins</span>
+          <span class="tag">GitHub Actions</span><span class="tag">Maven</span>
         </div>
       </div>
-
-      <div class="card-glass rounded-xl p-5">
-        <h3 class="font-bold text-sm mb-3 text-teal-300">🐳 Containers & Kubernetes</h3>
-        <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Docker</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Kubernetes (Minikube)</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">ArgoCD</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Helm</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">HPA & VPA</span>
+      <div class="card-glass" style="padding:20px;">
+        <h3 style="margin:0 0 12px;font-size:14px;font-weight:700;color:var(--teal-300);">🐳 Containers &amp; Kubernetes</h3>
+        <div class="tags">
+          <span class="tag">Docker</span><span class="tag">Kubernetes (Minikube)</span>
+          <span class="tag">ArgoCD</span><span class="tag">Helm</span><span class="tag">HPA &amp; VPA</span>
         </div>
       </div>
-
-      <div class="card-glass rounded-xl p-5">
-        <h3 class="font-bold text-sm mb-3 text-teal-300">🌐 Application Servers & Tools</h3>
-        <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Apache Tomcat</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Jira</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Postman</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Git / GitHub</span>
+      <div class="card-glass" style="padding:20px;">
+        <h3 style="margin:0 0 12px;font-size:14px;font-weight:700;color:var(--teal-300);">🌐 Application Servers &amp; Tools</h3>
+        <div class="tags">
+          <span class="tag">Apache Tomcat</span><span class="tag">Jira</span><span class="tag">Postman</span><span class="tag">Git / GitHub</span>
         </div>
       </div>
-
-      <div class="card-glass rounded-xl p-5">
-        <h3 class="font-bold text-sm mb-3 text-teal-300">💻 Scripting</h3>
-        <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Python</span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-teal-500/20">Bash Scripting</span>
+      <div class="card-glass" style="padding:20px;">
+        <h3 style="margin:0 0 12px;font-size:14px;font-weight:700;color:var(--teal-300);">💻 Scripting</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Bash Scripting</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Professional Experience -->
-  <section id="experience" class="min-h-screen flex flex-col justify-center py-24 px-6 max-w-6xl mx-auto">
-    <div class="text-center mb-10">
-      <p class="text-xs font-mono text-teal-400 uppercase tracking-widest">Career History</p>
-      <h2 class="text-3xl font-bold text-white mt-1">Work Experience</h2>
+  <section id="experience" class="section-block container">
+    <div class="section-head">
+      <p class="section-kicker">Career History</p>
+      <h2 class="section-title">Work Experience</h2>
     </div>
 
-    <div class="space-y-6">
-      <!-- Role 1 -->
-      <div class="card-glass rounded-xl p-6">
-        <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-700/60 pb-4">
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div class="card-glass" style="padding:24px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid rgba(51,65,85,0.65);padding-bottom:16px;">
           <div>
-            <h3 class="text-lg font-bold text-white">Cloud Engineer</h3>
-            <p class="text-sm text-teal-400 font-medium">Versuche Technologies Pvt Ltd (Contract) • Chennai, India</p>
+            <h3 style="margin:0;font-size:18px;font-weight:700;color:#fff;">Cloud Engineer</h3>
+            <p style="margin:4px 0 0;font-size:14px;color:var(--teal-400);font-weight:500;">Versuche Technologies Pvt Ltd (Contract) • Chennai, India</p>
           </div>
-          <span class="px-3 py-1 rounded-full bg-teal-500/15 text-teal-300 font-mono text-xs">Nov 2023 – Present</span>
+          <span class="font-mono" style="padding:4px 12px;border-radius:999px;background:rgba(20,184,166,0.15);color:var(--teal-300);font-size:12px;">Nov 2023 – Present</span>
         </div>
-        <ul class="mt-4 space-y-2.5 text-sm text-slate-300 list-disc list-inside leading-relaxed">
+        <ul class="exp-list">
           <li>Designed and managed AWS infrastructure including custom VPCs, public/private subnets, route tables, Security Groups, NACLs, IAM roles, and cross-region VPC peering.</li>
           <li>Provisioned and managed relational databases using AWS RDS inside private subnets with automated backups and secure security group rules.</li>
           <li>Automated cloud infrastructure provisioning using Terraform and configured servers using Ansible, with CI/CD pipelines built on Jenkins and GitHub Actions.</li>
@@ -358,16 +731,15 @@
         </ul>
       </div>
 
-      <!-- Role 2 -->
-      <div class="card-glass rounded-xl p-6">
-        <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-700/60 pb-4">
+      <div class="card-glass" style="padding:24px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid rgba(51,65,85,0.65);padding-bottom:16px;">
           <div>
-            <h3 class="text-lg font-bold text-white">Engineer – Data Team</h3>
-            <p class="text-sm text-teal-400 font-medium">TeamLease Services (Contract) • Chennai, India</p>
+            <h3 style="margin:0;font-size:18px;font-weight:700;color:#fff;">Engineer – Data Team</h3>
+            <p style="margin:4px 0 0;font-size:14px;color:var(--teal-400);font-weight:500;">TeamLease Services (Contract) • Chennai, India</p>
           </div>
-          <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 font-mono text-xs">Previous Experience</span>
+          <span class="font-mono" style="padding:4px 12px;border-radius:999px;background:var(--slate-800);color:var(--slate-300);font-size:12px;">Previous Experience</span>
         </div>
-        <ul class="mt-4 space-y-2.5 text-sm text-slate-300 list-disc list-inside leading-relaxed">
+        <ul class="exp-list">
           <li>Handled data operations, server tasks, and routine data validation workflows.</li>
           <li>Wrote Python and Bash scripts to automate repetitive checks and improve daily team efficiency.</li>
           <li>Collaborated with development and operations teams using Jira to track tickets and resolve issues on time.</li>
@@ -377,134 +749,95 @@
   </section>
 
   <!-- Key Projects -->
-  <section id="projects" class="min-h-screen flex flex-col justify-center py-24 px-6 max-w-6xl mx-auto">
-    <div class="text-center mb-10">
-      <p class="text-xs font-mono text-teal-400 uppercase tracking-widest">Hands-On Work</p>
-      <h2 class="text-3xl font-bold text-white mt-1">Key Projects</h2>
+  <section id="projects" class="section-block container">
+    <div class="section-head">
+      <p class="section-kicker">Hands-On Work</p>
+      <h2 class="section-title">Key Projects</h2>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-6">
-      <!-- Project 1: Healthcare Management System -->
-      <div class="card-glass rounded-xl p-6 flex flex-col justify-between">
+    <div class="grid-2">
+      <div class="card-glass" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;">
         <div>
-          <div class="flex justify-between items-center text-xs font-mono text-teal-400 mb-2">
-            <span>HEALTHCARE DOMAIN</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">aws infra</span>
+          <div class="font-mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--teal-400);margin-bottom:8px;">
+            <span>HEALTHCARE DOMAIN</span><span class="badge-ok">aws infra</span>
           </div>
-          <h3 class="text-lg font-bold text-white">Healthcare Management System</h3>
-          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+          <h3 style="margin:0;font-size:18px;font-weight:700;color:#fff;">Healthcare Management System</h3>
+          <p style="margin:10px 0 0;font-size:13px;color:var(--slate-300);line-height:1.65;">
             Architected a secure 3-tier cloud environment on AWS using custom VPC, public/private subnets, EC2 application servers, and private AWS RDS database instances. Configured CloudWatch alarms with Amazon SNS notifications and CloudTrail logging for security auditing.
           </p>
         </div>
-        <div class="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-slate-700/60 font-mono text-[11px] text-teal-300">
-          <span class="px-2 py-0.5 bg-slate-900 rounded">AWS EC2</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">VPC</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">RDS</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">CloudWatch</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">CloudTrail</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">SNS</span>
+        <div class="proj-tags">
+          <span>AWS EC2</span><span>VPC</span><span>RDS</span><span>CloudWatch</span><span>CloudTrail</span><span>SNS</span>
         </div>
       </div>
 
-      <!-- Project 2: Multi-Cuisine Restaurant (Kubernetes + ArgoCD + Minikube) -->
-      <div class="card-glass rounded-xl p-6 flex flex-col justify-between">
+      <div class="card-glass" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;">
         <div>
-          <div class="flex justify-between items-center text-xs font-mono text-teal-400 mb-2">
-            <span>KUBERNETES & GITOPS</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">minikube</span>
+          <div class="font-mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--teal-400);margin-bottom:8px;">
+            <span>KUBERNETES &amp; GITOPS</span><span class="badge-ok">minikube</span>
           </div>
-          <h3 class="text-lg font-bold text-white">Multi-Cuisine Restaurant App</h3>
-          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+          <h3 style="margin:0;font-size:18px;font-weight:700;color:#fff;">Multi-Cuisine Restaurant App</h3>
+          <p style="margin:10px 0 0;font-size:13px;color:var(--slate-300);line-height:1.65;">
             Deployed a multi-tier restaurant ordering application on a local Kubernetes (Minikube) cluster. Packaged services using Helm charts, automated continuous deployment with ArgoCD, and configured HPA for dynamic pod scaling.
           </p>
         </div>
         <div>
-          <div class="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-slate-700/60 font-mono text-[11px] text-teal-300">
-            <span class="px-2 py-0.5 bg-slate-900 rounded">Kubernetes</span>
-            <span class="px-2 py-0.5 bg-slate-900 rounded">Minikube</span>
-            <span class="px-2 py-0.5 bg-slate-900 rounded">ArgoCD</span>
-            <span class="px-2 py-0.5 bg-slate-900 rounded">Helm</span>
-            <span class="px-2 py-0.5 bg-slate-900 rounded">HPA</span>
+          <div class="proj-tags">
+            <span>Kubernetes</span><span>Minikube</span><span>ArgoCD</span><span>Helm</span><span>HPA</span>
           </div>
-          <div class="flex gap-3 mt-4 pt-3 border-t border-slate-800">
-            <!-- PASTE YOUR CLOUDFLARE TRYCLOUDFLARE LINK BELOW WHEN LIVE -->
-            <a href="https://bruce-pipeline-subject-done.trycloudflare.com/" target="_blank" class="bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-xs px-3.5 py-1.5 rounded transition">
-              ● Live Demo
-            </a>
-            <a href="https://github.com/hari930531" target="_blank" class="border border-teal-500/40 hover:bg-slate-800 text-teal-300 text-xs px-3.5 py-1.5 rounded transition">
-              GitHub Repo
-            </a>
+          <div class="btn-row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--slate-800);">
+            <a href="https://bruce-pipeline-subject-done.trycloudflare.com/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:12px;padding:6px 14px;">● Live Demo</a>
+            <a href="https://github.com/hari930531" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="font-size:12px;padding:6px 14px;">GitHub Repo</a>
           </div>
         </div>
       </div>
 
-      <!-- Project 3: Infi-Finance -->
-      <div class="card-glass rounded-xl p-6 flex flex-col justify-between">
+      <div class="card-glass" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;">
         <div>
-          <div class="flex justify-between items-center text-xs font-mono text-teal-400 mb-2">
-            <span>FINTECH APPLICATION</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">aws cloud</span>
+          <div class="font-mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--teal-400);margin-bottom:8px;">
+            <span>FINTECH APPLICATION</span><span class="badge-ok">aws cloud</span>
           </div>
-          <h3 class="text-lg font-bold text-white">Infi-Finance Platform</h3>
-          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+          <h3 style="margin:0;font-size:18px;font-weight:700;color:#fff;">Infi-Finance Platform</h3>
+          <p style="margin:10px 0 0;font-size:13px;color:var(--slate-300);line-height:1.65;">
             Supported cloud migration and deployment of the Infi-Finance application (replacing legacy AceMoney software). Hosted containerized services on AWS EC2 inside a custom VPC with RDS database storage, Jenkins CI/CD, and CloudWatch/SNS monitoring.
           </p>
         </div>
-        <div class="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-slate-700/60 font-mono text-[11px] text-teal-300">
-          <span class="px-2 py-0.5 bg-slate-900 rounded">AWS EC2</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">VPC</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">RDS</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">Jenkins</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">CloudWatch & SNS</span>
+        <div class="proj-tags">
+          <span>AWS EC2</span><span>VPC</span><span>RDS</span><span>Jenkins</span><span>CloudWatch &amp; SNS</span>
         </div>
       </div>
 
-      <!-- Project 4: ERP, CRM & HRM -->
-      <div class="card-glass rounded-xl p-6 flex flex-col justify-between">
+      <div class="card-glass" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;">
         <div>
-          <div class="flex justify-between items-center text-xs font-mono text-teal-400 mb-2">
-            <span>ENTERPRISE SUITE</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">aws & iac</span>
+          <div class="font-mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--teal-400);margin-bottom:8px;">
+            <span>ENTERPRISE SUITE</span><span class="badge-ok">aws &amp; iac</span>
           </div>
-          <h3 class="text-lg font-bold text-white">ERP, CRM & HRM Applications</h3>
-          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+          <h3 style="margin:0;font-size:18px;font-weight:700;color:#fff;">ERP, CRM &amp; HRM Applications</h3>
+          <p style="margin:10px 0 0;font-size:13px;color:var(--slate-300);line-height:1.65;">
             Provisioned and managed AWS EC2 instances, VPC networking, and RDS databases for internal ERP, CRM (Custo), and HRM applications using Terraform. Enabled CloudWatch threshold alerts, SNS notifications, and CloudTrail activity tracking.
           </p>
         </div>
-        <div class="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-slate-700/60 font-mono text-[11px] text-teal-300">
-          <span class="px-2 py-0.5 bg-slate-900 rounded">AWS EC2 & VPC</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">RDS</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">Terraform</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">CloudWatch</span>
-          <span class="px-2 py-0.5 bg-slate-900 rounded">CloudTrail</span>
+        <div class="proj-tags">
+          <span>AWS EC2 &amp; VPC</span><span>RDS</span><span>Terraform</span><span>CloudWatch</span><span>CloudTrail</span>
         </div>
       </div>
 
-      <!-- Project 5: AWS Arch Studio -->
-      <div class="card-glass rounded-xl p-6 flex flex-col justify-between md:col-span-2">
+      <div class="card-glass span-2" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;">
         <div>
-          <div class="flex justify-between items-center text-xs font-mono text-teal-400 mb-2">
-            <span>VS CODE EXTENSION & TERRAFORM GENERATOR</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">released</span>
+          <div class="font-mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--teal-400);margin-bottom:8px;">
+            <span>VS CODE EXTENSION &amp; TERRAFORM GENERATOR</span><span class="badge-ok">released</span>
           </div>
-          <h3 class="text-lg font-bold text-white">AWS Arch Studio</h3>
-          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
-            Built and released an open-source Visual Studio Code extension in TypeScript and React featuring a 2D drag-and-drop AWS architecture canvas and a 3D isometric view. Added live regional AWS cost calculations, budget tracking, one-click FinOps cost-optimization recommendations, JSON blueprint save/load, and automated Terraform code generation (<span class="font-mono text-teal-300">provider.tf</span>, <span class="font-mono text-teal-300">variables.tf</span>, <span class="font-mono text-teal-300">main.tf</span>, <span class="font-mono text-teal-300">outputs.tf</span>) packaged as a <span class="font-mono text-teal-300">.vsix</span> extension.
+          <h3 style="margin:0;font-size:18px;font-weight:700;color:#fff;">AWS Arch Studio</h3>
+          <p style="margin:10px 0 0;font-size:13px;color:var(--slate-300);line-height:1.65;">
+            Built and released an open-source Visual Studio Code extension in TypeScript and React featuring a 2D drag-and-drop AWS architecture canvas and a 3D isometric view. Added live regional AWS cost calculations, budget tracking, one-click FinOps cost-optimization recommendations, JSON blueprint save/load, and automated Terraform code generation (<span class="font-mono" style="color:var(--teal-300);">provider.tf</span>, <span class="font-mono" style="color:var(--teal-300);">variables.tf</span>, <span class="font-mono" style="color:var(--teal-300);">main.tf</span>, <span class="font-mono" style="color:var(--teal-300);">outputs.tf</span>) packaged as a <span class="font-mono" style="color:var(--teal-300);">.vsix</span> extension.
           </p>
         </div>
         <div>
-          <div class="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-slate-700/60 font-mono text-[11px] text-teal-300">
-            <span class="px-2 py-0.5 bg-slate-900 rounded">VS Code Extension</span>
-            <span class="px-2 py-0.5 bg-slate-900 rounded">TypeScript</span>
-            <span class="px-2 py-0.5 bg-slate-900 rounded">React</span>
-            <span class="px-2 py-0.5 bg-slate-900 rounded">2D / 3D Canvas</span>
-            <span class="px-2 py-0.5 bg-slate-900 rounded">Terraform</span>
-            <span class="px-2 py-0.5 bg-slate-900 rounded">FinOps</span>
+          <div class="proj-tags">
+            <span>VS Code Extension</span><span>TypeScript</span><span>React</span><span>2D / 3D Canvas</span><span>Terraform</span><span>FinOps</span>
           </div>
-          <div class="flex gap-3 mt-4 pt-3 border-t border-slate-800">
-            <a href="https://github.com/hari930531" target="_blank" class="border border-teal-500/40 hover:bg-slate-800 text-teal-300 text-xs px-3.5 py-1.5 rounded transition">
-              GitHub Repo
-            </a>
+          <div class="btn-row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--slate-800);">
+            <a href="https://github.com/hari930531" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="font-size:12px;padding:6px 14px;">GitHub Repo</a>
           </div>
         </div>
       </div>
@@ -512,65 +845,78 @@
   </section>
 
   <!-- Education -->
-  <section id="education" class="min-h-screen flex flex-col justify-center py-24 px-6 max-w-6xl mx-auto">
-    <div class="text-center mb-10">
-      <p class="text-xs font-mono text-teal-400 uppercase tracking-widest">Qualifications</p>
-      <h2 class="text-3xl font-bold text-white mt-1">Education</h2>
+  <section id="education" class="section-block container">
+    <div class="section-head">
+      <p class="section-kicker">Qualifications</p>
+      <h2 class="section-title">Education</h2>
     </div>
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="card-glass rounded-xl p-6">
-        <div class="flex justify-between items-center">
-          <h3 class="font-bold text-white text-base">Bachelor of Engineering (B.E.)</h3>
-          <span class="text-xs font-mono text-teal-400">2015</span>
+    <div class="grid-2">
+      <div class="card-glass" style="padding:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="margin:0;font-size:16px;font-weight:700;color:#fff;">Bachelor of Engineering (B.E.)</h3>
+          <span class="font-mono" style="font-size:12px;color:var(--teal-400);">2015</span>
         </div>
-        <p class="text-xs text-slate-400 mt-2">Anna University Affiliated College, Tamil Nadu</p>
+        <p style="margin:8px 0 0;font-size:12px;color:var(--slate-400);">Anna University Affiliated College, Tamil Nadu</p>
       </div>
-      <div class="card-glass rounded-xl p-6">
-        <div class="flex justify-between items-center">
-          <h3 class="font-bold text-white text-base">Diploma in Engineering</h3>
-          <span class="text-xs font-mono text-teal-400">Completed</span>
+      <div class="card-glass" style="padding:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="margin:0;font-size:16px;font-weight:700;color:#fff;">Diploma in Engineering</h3>
+          <span class="font-mono" style="font-size:12px;color:var(--teal-400);">Completed</span>
         </div>
-        <p class="text-xs text-slate-400 mt-2">Kavery Polytechnic College, Tamil Nadu</p>
+        <p style="margin:8px 0 0;font-size:12px;color:var(--slate-400);">Kavery Polytechnic College, Tamil Nadu</p>
       </div>
     </div>
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="min-h-screen flex flex-col justify-center py-24 px-6 max-w-4xl mx-auto text-center">
-    <p class="text-xs font-mono text-teal-400 uppercase tracking-widest">Contact</p>
-    <h2 class="text-3xl font-bold text-white mt-2">Get In Touch</h2>
-    <p class="text-sm text-slate-400 mt-2 max-w-md mx-auto">
+  <section id="contact" class="section-block container-narrow" style="text-align:center;">
+    <p class="section-kicker">Contact</p>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-sub">
       Available for Cloud Engineer and DevOps Engineer roles. Feel free to contact me via email or phone.
     </p>
 
-    <div class="grid md:grid-cols-2 gap-4 mt-8 text-left">
-      <div class="card-glass rounded-xl p-4 flex items-center gap-3">
-        <span class="text-teal-400 text-lg">✉️</span>
+    <div class="grid-2" style="margin-top:32px;text-align:left;">
+      <div class="card-glass" style="padding:16px;display:flex;align-items:center;gap:12px;">
+        <span style="color:var(--teal-400);font-size:18px;">✉️</span>
         <div>
-          <div class="text-[11px] text-slate-400">Email</div>
-          <a href="mailto:hari930531@gmail.com" class="text-sm font-medium text-white hover:text-teal-400">hari930531@gmail.com</a>
+          <div style="font-size:11px;color:var(--slate-400);">Email</div>
+          <a href="mailto:hari930531@gmail.com" style="font-size:14px;font-weight:500;color:#fff;">hari930531@gmail.com</a>
         </div>
       </div>
-      <div class="card-glass rounded-xl p-4 flex items-center gap-3">
-        <span class="text-teal-400 text-lg">📞</span>
+      <div class="card-glass" style="padding:16px;display:flex;align-items:center;gap:12px;">
+        <span style="color:var(--teal-400);font-size:18px;">📞</span>
         <div>
-          <div class="text-[11px] text-slate-400">Phone</div>
-          <a href="tel:+919791925866" class="text-sm font-medium text-white hover:text-teal-400">+91 9791925866</a>
+          <div style="font-size:11px;color:var(--slate-400);">Phone</div>
+          <a href="tel:+919791925866" style="font-size:14px;font-weight:500;color:#fff;">+91 9791925866</a>
         </div>
       </div>
     </div>
 
-    <div class="flex justify-center gap-3 mt-6">
-      <a href="mailto:hari930531@gmail.com" class="bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-xs px-5 py-2.5 rounded transition">Send Email</a>
-      <!-- PASTE YOUR LINKEDIN PROFILE URL IN HREF BELOW -->
-      <a href="https://www.linkedin.com/in/harim-cloud/" target="_blank" class="card-glass text-white text-xs px-5 py-2.5 rounded">LinkedIn</a>
-      <a href="https://github.com/hari930531" target="_blank" class="card-glass text-white text-xs px-5 py-2.5 rounded">GitHub</a>
+    <div class="btn-row" style="justify-content:center;margin-top:24px;">
+      <a href="mailto:hari930531@gmail.com" class="btn-primary" style="font-size:12px;padding:10px 20px;">Send Email</a>
+      <a href="https://www.linkedin.com/in/harim-cloud/" target="_blank" rel="noopener noreferrer" class="card-glass" style="color:#fff;font-size:12px;padding:10px 20px;">LinkedIn</a>
+      <a href="https://github.com/hari930531" target="_blank" rel="noopener noreferrer" class="card-glass" style="color:#fff;font-size:12px;padding:10px 20px;">GitHub</a>
     </div>
   </section>
 
-  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-    © 2026 Hari M • Cloud & DevOps Engineer
+  <footer class="footer">
+    © 2026 Hari M • Cloud &amp; DevOps Engineer
   </footer>
 
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
 </body>
 </html>
